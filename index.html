@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>date 1 visualized</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <img src="teeth.jpg" alt="frame" class="teeth" />
+      <img src="0.jpeg" alt="frame" class="frame" id="frame" />
+    </div>
+
+    <script>
+      let counter = 0;
+      const frame = document.querySelector(".frame");
+      const teeth = document.querySelector(".teeth");
+      let isAnimating = false;
+
+      frame.addEventListener("click", () => {
+        if (isAnimating) return;
+        isAnimating = true;
+
+        // SHOW TEETH when animation starts
+        teeth.style.opacity = "1";
+
+        frame.classList.add("no-transition");
+
+        let step = 0;
+        const totalSteps = 10; // 5 × 20% = 100%
+
+        function moveUpStep() {
+          step++;
+
+          const offset = -50 - step * 10;
+          frame.style.transform = `translate(-50%, ${offset}%)`;
+
+          if (step < totalSteps) {
+            setTimeout(moveUpStep, 500);
+          } else {
+            // fully out of view
+            setTimeout(() => {
+              counter = (counter + 1) % 4;
+              frame.src = `${counter}.jpeg`;
+
+              // enable smooth transition for downward motion
+              frame.classList.remove("no-transition");
+
+              // smooth slide back to center
+              frame.style.transform = "translate(-50%, -50%)";
+
+              // after downward animation finishes (0.8s)
+              setTimeout(() => {
+                // HIDE TEETH AFTER EVERYTHING IS DONE
+                teeth.style.opacity = "0";
+
+                isAnimating = false;
+              }, 800);
+            }, 500);
+          }
+        }
+
+        moveUpStep();
+      });
+    </script>
+  </body>
+</html>
